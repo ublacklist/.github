@@ -9,21 +9,10 @@
   "postUpdateOptions": ["pnpmDedupe"],
   "semanticCommits": "disabled",
 
-  "enabledManagers": ["npm", "github-actions", "git-submodules", "custom.jsonata"],
+  "enabledManagers": ["npm", "github-actions", "git-submodules"],
   "git-submodules": {
     "enabled": true,
   },
-  "customManagers": [
-    // Update devEngines.runtime in package.json
-    {
-      "customType": "jsonata",
-      "fileFormat": "json",
-      "managerFilePatterns": ["/(^|/)package\\.json$/"],
-      "matchStrings": [
-        "devEngines.runtime.name = \"node\" ? [{ \"depName\": \"node\", \"currentValue\": devEngines.runtime.version, \"datasource\": \"node-version\", \"versioning\": \"node\" }] : []",
-      ],
-    },
-  ],
 
   "minimumReleaseAge": "3 days",
   "packageRules": [
@@ -49,7 +38,7 @@
     },
     // Track Node.js Current releases instead of waiting for LTS
     {
-      "matchJsonata": ["versioning = 'node'"],
+      "matchDatasources": ["node-version"],
       "ignoreUnstable": false,
       "allowedVersions": "!/-/",
     },
