@@ -1,4 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>ublacklist/.github:renovate-config.jsonc"],
+  "packageRules": [
+    // ghcr.io gives no release timestamp for an image, so an update of one
+    // would wait for a release age forever (renovatebot/renovate#39064)
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/**"],
+      "minimumReleaseAge": null,
+    },
+  ],
 }
