@@ -6,6 +6,16 @@ on:
     - cron: "0 0 * * 5"
     - cron: "0 9 * * 5"
     - cron: "0 15 * * 5"
+  # The ruleset requires a pull request's branch to be up to date, so merging
+  # one update blocks the others until Renovate rebases them. Do not make them
+  # wait for the schedule.
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/**
+      - renovate.json
+      - renovate-config.json
   workflow_dispatch:
 
 permissions: {}
@@ -34,13 +44,6 @@ jobs:
         with:
           client-id: ${{ vars.BOT_CLIENT_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: |
-            .github
-            builtin
-            packages
-            store-assets
-            ublacklist.github.io
           # https://docs.renovatebot.com/modules/platform/github/#running-as-a-github-app
           permission-checks: write
           permission-statuses: write
@@ -57,4 +60,4 @@ jobs:
         with:
           token: ${{ steps.generate-token.outputs.token }}
         env:
-          RENOVATE_AUTODISCOVER: "true"
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
