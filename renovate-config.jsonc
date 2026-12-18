@@ -1,0 +1,68 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+
+  "extends": ["config:best-practices", "group:allNonMajor", ":automergeMinor"],
+  "ignorePresets": ["abandonments:recommended"],
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
+  "platformCommit": "enabled",
+  "postUpdateOptions": ["pnpmDedupe"],
+  "semanticCommits": "disabled",
+
+  "enabledManagers": ["npm", "github-actions", "git-submodules", "custom.jsonata"],
+  "git-submodules": {
+    "enabled": true,
+  },
+  "customManagers": [
+    // Update devEngines.runtime in package.json
+    {
+      "customType": "jsonata",
+      "fileFormat": "json",
+      "managerFilePatterns": ["/(^|/)package\\.json$/"],
+      "matchStrings": [
+        "devEngines.runtime.name = \"node\" ? [{ \"depName\": \"node\", \"currentValue\": devEngines.runtime.version, \"datasource\": \"node-version\", \"versioning\": \"node\" }] : []",
+      ],
+    },
+  ],
+
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    // Git submodules have no release timestamp; do not wait for a release age
+    {
+      "matchManagers": ["git-submodules"],
+      "minimumReleaseAge": null,
+    },
+    // Batch minor and patch updates weekly; everything else is raised as soon
+    // as it is available. The window is two days because scheduled runs on
+    // GitHub Actions can be many hours late. One run inside it is enough, since
+    // each merge starts the next run.
+    {
+      "matchUpdateTypes": ["minor", "patch"],
+      "schedule": ["* * * * 4,5"],
+    },
+    // First-party packages and actions; update immediately in their own group
+    {
+      "matchPackageNames": ["@iorate/*", "@ublacklist/*", "iorate/*"],
+      "groupName": "first-party packages",
+      "minimumReleaseAge": null,
+      "schedule": null,
+    },
+    // Track Node.js Current releases instead of waiting for LTS
+    {
+      "matchJsonata": ["versioning = 'node'"],
+      "ignoreUnstable": false,
+      "allowedVersions": "!/-/",
+    },
+    // lefthook 2.2.2 was published without provenance and is rejected by pnpm
+    // trustPolicy (evilmartians/lefthook#1600)
+    {
+      "matchPackageNames": ["lefthook"],
+      "allowedVersions": "!/^2\\.2\\.2$/",
+    },
+  ],
+  "lockFileMaintenance": {
+    // Whichever of this and the minor and patch updates merges first, the run
+    // that its merge starts rebases the other.
+    "schedule": ["* * * * 4,5"],
+  },
+}
