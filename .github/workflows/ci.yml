@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Run renovate-config-validator
-        uses: docker://ghcr.io/renovatebot/renovate:45.43.2@sha256:d07df53b6057cd53919e23d1c20938dd7d0fd35a2c557b9550ea73fafbe00346
+        uses: docker://ghcr.io/renovatebot/renovate:45.44.5@sha256:cd8c4b60e1fd612ad9d571919d31b55c8c628c1535fb3bd3801a8a105cf25d51
         with:
           args: renovate-config-validator --strict --no-global renovate-config.jsonc
 
