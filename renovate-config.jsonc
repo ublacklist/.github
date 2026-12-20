@@ -26,11 +26,14 @@
       "matchPackageNames": ["@iorate/*", "@ublacklist/*", "iorate/*"],
       "minimumReleaseAge": null,
     },
-    // Track Node.js Current releases instead of waiting for LTS
+    // Track Node.js Current releases instead of waiting for LTS. One more day
+    // of release age: pnpm knows only the date of a Node.js release and takes
+    // the end of that day, so it rejects a version that is three days old here
     {
       "matchDatasources": ["node-version"],
       "ignoreUnstable": false,
       "allowedVersions": "!/-/",
+      "minimumReleaseAge": "4 days",
     },
     // lefthook 2.2.2 was published without provenance and is rejected by pnpm
     // trustPolicy (evilmartians/lefthook#1600)
