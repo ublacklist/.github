@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Run renovate-config-validator
-        uses: docker://renovate/renovate:45.49.3@sha256:cb475323d907789cc149f251593f6dc3ef8c78f472014efbdd8592d637b11994
+        uses: docker://renovate/renovate:45.57.3@sha256:d45927a3c39596a607d78a758bbf3aaa65689d1e7f9da6dd7782e3361c320cf9
         with:
           args: renovate-config-validator --strict --no-global renovate-config.jsonc
 
@@ -46,7 +46,7 @@ jobs:
           persist-credentials: false
 
       - name: Run arbitre
-        uses: jdx/arbitre@e96132ce6c8d7f0053b56b652f86d8b5ae3e8ef5 # v3.1.0
+        uses: jdx/arbitre@5af0583c9b2d2fa84da88c0fa459e941abdee12b # v3.2.0
         with:
           online: true
 
